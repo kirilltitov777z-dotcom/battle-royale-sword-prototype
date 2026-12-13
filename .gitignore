@@ -1,0 +1,5 @@
+build/
+*.apk
+*.aes
+debug.keystore
+.godot/
