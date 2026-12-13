@@ -42,7 +42,6 @@ jobs:
 
       - name: Wire keystore into preset
         run: |
-          cd prototypes/battle-royale-sword
           sed -i 's|^android/keystore/debug=.*|android/keystore/debug="'"$GITHUB_WORKSPACE"'/debug.keystore"|' export_presets.cfg
           sed -i 's|^android/keystore/debug_user=.*|android/keystore/debug_user="androiddebugkey"|' export_presets.cfg
           sed -i 's|^android/keystore/debug_password=.*|android/keystore/debug_password="android"|' export_presets.cfg
@@ -55,7 +54,7 @@ jobs:
         run: |
           mkdir -p build
           ./Godot_v4.3-stable_linux.x86_64 --headless \
-            --path prototypes/battle-royale-sword \
+            --path . \
             --export-debug Android "$GITHUB_WORKSPACE/build/mech-royale.apk"
           ls -lh build/
 
