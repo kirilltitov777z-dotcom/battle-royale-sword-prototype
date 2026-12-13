@@ -126,13 +126,13 @@ func _physics_process(delta: float) -> void:
 		r = ui.joystick.x
 		f = -ui.joystick.y
 
-	var jump := Input.is_key_pressed(KEY_SPACE) or (ui != null and ui.btn["jump"])
-	var sprint := Input.is_key_pressed(KEY_SHIFT) or (ui != null and ui.btn["sprint"])
-	var fire := Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or (ui != null and ui.btn["fire"])
-	var swing := Input.is_key_pressed(KEY_F) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or (ui != null and ui.btn["swing"])
-	var build := Input.is_key_pressed(KEY_Q) or (ui != null and ui.btn["build"])
-	var interact := Input.is_key_pressed(KEY_E) or (ui != null and ui.btn["interact"])
-	var reload := Input.is_key_pressed(KEY_R) or (ui != null and ui.btn["reload"])
+	var jump: bool = Input.is_key_pressed(KEY_SPACE) or (ui != null and ui.btn["jump"])
+	var sprint: bool = Input.is_key_pressed(KEY_SHIFT) or (ui != null and ui.btn["sprint"])
+	var fire: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or (ui != null and ui.btn["fire"])
+	var swing: bool = Input.is_key_pressed(KEY_F) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or (ui != null and ui.btn["swing"])
+	var build: bool = Input.is_key_pressed(KEY_Q) or (ui != null and ui.btn["build"])
+	var interact: bool = Input.is_key_pressed(KEY_E) or (ui != null and ui.btn["interact"])
+	var reload: bool = Input.is_key_pressed(KEY_R) or (ui != null and ui.btn["reload"])
 
 	for i in range(7):
 		if Input.is_key_pressed(KEY_1 + i):
@@ -157,7 +157,7 @@ func _physics_process(delta: float) -> void:
 		if fire:
 			Net.act("shoot", {"dir": dir})
 			muzzle.visible = true
-			muzzle.scale = Vector3.One * randf_range(0.7, 1.4)
+			muzzle.scale = Vector3(1.0, 1.0, 1.0) * randf_range(0.7, 1.4)
 
 	if swing and not prev_swing:
 		swing_t = 0.35

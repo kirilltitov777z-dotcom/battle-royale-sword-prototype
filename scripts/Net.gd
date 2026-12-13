@@ -32,7 +32,7 @@ var snapshot := {}
 func start_server(p_port := 7777) -> void:
 	mode = Config.MODE_SERVER
 	port = p_port
-	var peer := ENetMultiplayerAPI.new()
+	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	peer.create_server(port, Config.MAX_PLAYERS)
 	multiplayer.multiplayer_peer = peer
 	multiplayer.peer_connected.connect(_peer_connected)
@@ -57,7 +57,7 @@ func start_client(ip := "127.0.0.1", p_port := 7777) -> void:
 	mode = Config.MODE_CLIENT
 	server_ip = ip
 	port = p_port
-	var peer := ENetMultiplayerAPI.new()
+	var peer: ENetMultiplayerPeer = ENetMultiplayerPeer.new()
 	peer.create_client(ip, port)
 	multiplayer.multiplayer_peer = peer
 	print("[CLIENT] connecting to ", ip, ":", port)
@@ -131,7 +131,7 @@ func _spawn_bots(n: int) -> void:
 		b["pos"] = Vector3(randf_range(-150.0, 150.0), 1.0, randf_range(-150.0, 150.0))
 		b["own"][randi() % 7] = true
 		b["sel"] = randi() % 7
-		var k := Config.WEAPON_ORDER[b["sel"]]
+		var k: String = Config.WEAPON_ORDER[b["sel"]]
 		if k != "sword":
 			b["ammo"][k] = Config.WEAPONS[k].mag * 2
 		b["think"] = randf_range(0.0, 0.5)
@@ -304,7 +304,7 @@ func _bot_think(b: Dictionary, d: float) -> void:
 		if best > 8.0:
 			b["input"]["fwd"] = 1.0
 			b["input"]["sprint"] = true
-			var k := Config.WEAPON_ORDER[b["sel"]]
+			var k: String = Config.WEAPON_ORDER[b["sel"]]
 			if k != "sword" and b["ammo"][k] > 0 and randf() < 0.55:
 				var from: Vector3 = b["pos"] + Vector3(0.0, 1.5, 0.0)
 				var to: Vector3 = target["pos"] + Vector3(0.0, 1.2, 0.0)
@@ -406,7 +406,7 @@ func _ray_wall(origin: Vector3, dir: Vector3, w: Dictionary, max_t: float) -> fl
 func _shoot(s: Dictionary, dir: Vector3) -> void:
 	if s["cd_fire"] > 0.0 or s["drop"] != Config.DropState.LANDED:
 		return
-	var key := Config.WEAPON_ORDER[s["sel"]]
+	var key: String = Config.WEAPON_ORDER[s["sel"]]
 	if key == "sword":
 		return
 	if s["ammo"][key] <= 0:
@@ -471,7 +471,7 @@ func _loot(s: Dictionary, cid: int) -> void:
 	s["own"][idx] = true
 	s["ammo"][gun] = Config.WEAPONS[gun].mag * 3
 	s["sel"] = idx
-	var keys := Config.BUFFS.keys()
+	var keys: Array = Config.BUFFS.keys()
 	var buff: String = keys[randi() % keys.size()]
 	s["buffs"][buff] = mini(3, int(s["buffs"].get(buff, 0)) + 1)
 	if buff == "titan":
@@ -516,7 +516,7 @@ func push_action(pid: int, action: String, data: Dictionary) -> void:
 		"shoot":
 			_shoot(s, data.get("dir", Vector3.FORWARD))
 		"reload":
-			var key := Config.WEAPON_ORDER[s["sel"]]
+			var key: String = Config.WEAPON_ORDER[s["sel"]]
 			if key != "sword":
 				s["ammo"][key] = Config.WEAPONS[key].mag
 		"build":
@@ -562,7 +562,7 @@ func send_action(action: String, data: Dictionary) -> void:
 
 
 func _pack(s: Dictionary) -> Array:
-	var key := Config.WEAPON_ORDER[s["sel"]]
+	var key: String = Config.WEAPON_ORDER[s["sel"]]
 	return [
 		s["id"], s["pos"].x, s["pos"].y, s["pos"].z, s["yaw"],
 		s["hp"], s["armor"], int(s["alive"]), s["sel"], s["ammo"].get(key, 0),

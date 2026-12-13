@@ -1,7 +1,7 @@
 ; Engine configuration file.
 
 [application]
-config/name="Mech Royale - Sword Prototype"
+config/name="MechRoyale"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 

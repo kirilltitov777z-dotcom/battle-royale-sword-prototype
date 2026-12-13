@@ -18,23 +18,23 @@ func _gui_input(event: InputEvent) -> void:
 			center = event.position
 		else:
 			dragging = false
-			_set(Vector2.ZERO)
+			_apply(Vector2.ZERO)
 	elif event is InputEventScreenDrag and dragging:
-		_set(_norm(event.position - center))
+		_apply(_norm(event.position - center))
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		dragging = event.pressed
 		center = event.position
 		if not event.pressed:
-			_set(Vector2.ZERO)
+			_apply(Vector2.ZERO)
 	elif event is InputEventMouseMotion and dragging:
-		_set(_norm(event.position - center))
+		_apply(_norm(event.position - center))
 
 
 func _norm(v: Vector2) -> Vector2:
 	return Vector2(clampf(v.x, -70.0, 70.0), clampf(v.y, -70.0, 70.0)) / 70.0
 
 
-func _set(v: Vector2) -> void:
+func _apply(v: Vector2) -> void:
 	var ui := get_tree().get_first_node_in_group("ui")
 	if ui != null:
 		ui.joystick = v

@@ -222,7 +222,7 @@ func _process(_delta: float) -> void:
 		if Net.client_states[id]["alive"]:
 			alive += 1
 	var sec := int(maxf(0.0, Net.client_zone["timer"]))
-	var drop_text := ["В САМОЛЁТЕ", "СВОБОДНОЕ ПАДЕНИЕ", "ПАРАШЮТ", "НА ЗЕМЛЕ"][s["drop"]]
+	var drop_text: String = ["В САМОЛЁТЕ", "СВОБОДНОЕ ПАДЕНИЕ", "ПАРАШЮТ", "НА ЗЕМЛЕ"][s["drop"]]
 	info.text = "%s  %d   |   Живых: %d   |   Зона: %dм   |   Фаза %d   |   %02d:%02d   |   %s" % [
 		wlabel, s["ammo"], alive, int(Net.client_zone["radius"]), Net.client_zone["phase"], sec / 60, sec % 60, drop_text,
 	]
